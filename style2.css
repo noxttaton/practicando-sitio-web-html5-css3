@@ -1,0 +1,215 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+body {
+    padding: 0;
+    margin: 0;
+}
+h1 { color: #8FBC8F; }
+h2 { color: #2F4F4F; }
+h3 { color: #E8E4D8; }
+h4 { color: #C7D3C0; }
+h5 { color: #D9A38F; }
+/* =============================================
+   BLOQUE: nav
+   ============================================= */
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    background-image: url(imagenes/footer.webp);
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    padding: 10px;
+    gap: 10px;
+}
+.nav__btn {
+    padding: 0 15px;
+    height: 35px;
+    text-align: center;
+    background-color: transparent;
+    font-weight: bold;
+    outline: none;
+    border: none;
+    border-radius: 30px;
+    transition: 0.5s;
+}
+.nav__btn:hover {
+    color: #C7D3C0;
+}
+/* =============================================
+   BLOQUE: main
+   ============================================= */
+.main {
+    background-image: url(imagenes/fondo.jpg);
+    width: 100%;
+    height: 100vh;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.main__wrapper {
+    outline: 1px #000 solid;
+    text-align: center;
+}
+.main__title {
+    font-size: 50px;
+    font-weight: bold;
+    text-align: center;
+}
+.main__description {
+    color: #E8E4D8;
+    text-align: center;
+    font-size: 20px;
+}
+/* =============================================
+   BLOQUE: postal-form
+   ============================================= */
+.postal-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+.postal-form__input {
+    border-radius: 30px;
+    text-align: center;
+    height: 50px;
+    width: 50%;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    outline: none;
+    border: none;
+}
+.postal-form__input::placeholder {
+    padding-left: 30px;
+}
+.postal-form__btn {
+    width: 200px;
+    height: 50px;
+    text-align: center;
+    background-color: darkseagreen;
+    font-weight: bold;
+    outline: none;
+    border: none;
+    border-radius: 30px;
+    transition: 0.5s;
+}
+.postal-form__btn:hover {
+    background-color: transparent;
+    border: 2px solid khaki;
+}
+/* =============================================
+   BLOQUE: catalog
+   — overflow: hidden es obligatorio con float
+     para evitar que el contenedor colapse a 0
+   ============================================= */
+.catalog {
+    overflow: hidden;
+    background-color: darkseagreen;
+    border: 1px solid white;
+}
+/* =============================================
+   BLOQUE: bird-card
+   ============================================= */
+.bird-card {
+    float: left;
+    width: 33%;
+    padding: 5px;
+    margin: 0.1%;
+    color: #666;
+    font-size: 1.2rem;
+    line-height: 22px;
+    background-color: #C7D3C0;
+    border: 1px solid #000;
+    transition: transform 0.3s ease;
+}
+.bird-card:hover {
+    transform: scale(1.05);
+}
+.bird-card__image {
+    display: block;
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    margin-top: 10px;
+}
+/* =============================================
+   BLOQUE: text-card
+   ============================================= */
+.text-card {
+    float: left;        /* necesita float también para convivir con las bird-cards */
+    width: 100%;        /* ocupa toda una fila */
+    clear: both;        /* fuerza que empiece en una fila nueva */
+    background-image: url(imagenes/fondo.jpg);
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 10px;
+}
+.text-card p {
+    color: #d1eed1;
+    font-size: 1.2rem;
+    line-height: 25px;
+}
+/* =============================================
+   BLOQUE: footer
+   ============================================= */
+.footer {
+    background-image: url(imagenes/footer.webp);
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+    color: #2F4F4F;
+}
+/* =============================================
+   MEDIA QUERIES
+   ============================================= */
+@media screen and (max-width: 1100px) {
+    .main {
+        background-image: url(imagenes/footer.webp);
+        font-size: 20px;
+    }
+    .main__title {
+        color: #D9A38F;
+        font-size: 55px;
+        font-weight: bold;
+        text-align: center;
+    }
+    .main__description {
+        color: #2F4F4F;
+        text-align: center;
+        font-size: 25px;
+    }
+    .postal-form__btn {
+        background-color: #D9A38F;
+    }
+    .postal-form__btn:hover {
+        background-color: transparent;
+    }
+    .nav {
+        background-image: url(imagenes/fondo.jpg);
+    }
+    .nav__btn {
+        color: #D9A38F;
+    }
+    /* las tarjetas pasan a 2 columnas en pantallas medianas */
+    .bird-card {
+        width: 50%;
+    }
+}
+@media screen and (max-width: 480px) {
+    /* en móvil cada tarjeta ocupa toda la fila */
+    .bird-card {
+        width: 100%;
+        float: none;
+    }
+}
